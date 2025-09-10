@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MindCare - Stress Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #d7f3f0, #f0f9f4);
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #4CAF93;
+      color: white;
+      padding: 15px 30px;
+      text-align: center;
+    }
+
+    .quiz-container {
+      max-width: 800px;
+      margin: 30px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    .question {
+      margin: 20px 0;
+    }
+
+    .options {
+      margin-left: 20px;
+    }
+
+    button {
+      background: #4CAF93;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    button:hover {
+      background: #3a9b7d;
+    }
+
+    .result {
+      margin-top: 30px;
+      padding: 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      display: none;
+    }
+
+    .low {
+      background: #d4f5d4;
+      color: #2d6a2d;
+    }
+
+    .medium {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .high {
+      background: #f8d7da;
+      color: #721c24;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>MindCare - Stress Level Quiz</h1>
+  </header>
+
+  <div class="quiz-container">
+    <h2>🧠 Stress Level Assessment Quiz</h2>
+    <p>Answer all 10 questions honestly to check your stress level.</p>
+
+    <form id="stressQuiz">
+
+      <div class="question">
+        <p>1. How do you feel when you wake up in the morning?</p>
+        <div class="options">
+          <label><input type="radio" name="q1" value="1"> Calm and ready</label><br>
+          <label><input type="radio" name="q1" value="2"> Neutral, just another day</label><br>
+          <label><input type="radio" name="q1" value="3"> Tired or unmotivated</label><br>
+          <label><input type="radio" name="q1" value="3"> Anxious about the day</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>2. What thought comes to your mind most often these days?</p>
+        <div class="options">
+          <label><input type="radio" name="q2" value="1"> Future goals and dreams</label><br>
+          <label><input type="radio" name="q2" value="2"> Daily tasks and routine</label><br>
+          <label><input type="radio" name="q2" value="3"> Worries and problems</label><br>
+          <label><input type="radio" name="q2" value="3"> Memories or past events</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>3. How do you usually feel when you are alone?</p>
+        <div class="options">
+          <label><input type="radio" name="q3" value="1"> Peaceful</label><br>
+          <label><input type="radio" name="q3" value="2"> Okay, normal</label><br>
+          <label><input type="radio" name="q3" value="3"> Restless or bored</label><br>
+          <label><input type="radio" name="q3" value="3"> Lonely or sad</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>4. Which word best describes your mood this week?</p>
+        <div class="options">
+          <label><input type="radio" name="q4" value="1"> Happy</label><br>
+          <label><input type="radio" name="q4" value="2"> Normal</label><br>
+          <label><input type="radio" name="q4" value="3"> Confused</label><br>
+          <label><input type="radio" name="q4" value="3"> Stressed</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>5. What’s your energy level like most of the day?</p>
+        <div class="options">
+          <label><input type="radio" name="q5" value="1"> High and active</label><br>
+          <label><input type="radio" name="q5" value="2"> Average</label><br>
+          <label><input type="radio" name="q5" value="3"> Low, I feel drained</label><br>
+          <label><input type="radio" name="q5" value="3"> It keeps changing</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>6. Do you find it easy to focus on tasks?</p>
+        <div class="options">
+          <label><input type="radio" name="q6" value="1"> Yes, very focused</label><br>
+          <label><input type="radio" name="q6" value="2"> Sometimes, depends on task</label><br>
+          <label><input type="radio" name="q6" value="3"> Often distracted</label><br>
+          <label><input type="radio" name="q6" value="3"> Hardly focused at all</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>7. When faced with a problem, you usually…</p>
+        <div class="options">
+          <label><input type="radio" name="q7" value="1"> Solve it calmly</label><br>
+          <label><input type="radio" name="q7" value="2"> Think for a while, then act</label><br>
+          <label><input type="radio" name="q7" value="3"> Worry too much</label><br>
+          <label><input type="radio" name="q7" value="3"> Avoid dealing with it</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>8. What kind of thoughts dominate your evenings?</p>
+        <div class="options">
+          <label><input type="radio" name="q8" value="1"> Gratitude and peace</label><br>
+          <label><input type="radio" name="q8" value="2"> Planning tomorrow</label><br>
+          <label><input type="radio" name="q8" value="3"> Overthinking and worries</label><br>
+          <label><input type="radio" name="q8" value="3"> Regret or self-doubt</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>9. If your mind was a sky right now, how would it look?</p>
+        <div class="options">
+          <label><input type="radio" name="q9" value="1"> Clear and sunny</label><br>
+          <label><input type="radio" name="q9" value="2"> Partly cloudy</label><br>
+          <label><input type="radio" name="q9" value="3"> Grey and dull</label><br>
+          <label><input type="radio" name="q9" value="3"> Stormy</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>10. What do you need the most right now?</p>
+        <div class="options">
+          <label><input type="radio" name="q10" value="1"> Motivation</label><br>
+          <label><input type="radio" name="q10" value="2"> Rest</label><br>
+          <label><input type="radio" name="q10" value="3"> Clarity</label><br>
+          <label><input type="radio" name="q10" value="3"> Emotional support</label>
+        </div>
+      </div>
+
+      <button type="button" onclick="calculateResult()">Submit Quiz</button>
+
+    </form>
+
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    function calculateResult() {
+      let total = 0;
+      for (let i = 1; i <= 10; i++) {
+        let q = document.querySelector('input[name="q' + i + '"]:checked');
+        if (!q) {
+          alert("⚠️ Please answer all questions before submitting.");
+          return;
+        }
+        total += parseInt(q.value);
+      }
+
+      let resultBox = document.getElementById("result");
+      resultBox.style.display = "block";
+
+      if (total <= 15) {
+        resultBox.className = "result low";
+        resultBox.innerHTML = "✅ Low Stress: You’re managing well. Keep up healthy habits!";
+      } else if (total <= 22) {
+        resultBox.className = "result medium";
+        resultBox.innerHTML = "⚠️ Moderate Stress: Some stress signs. Try relaxation techniques.";
+      } else {
+        resultBox.className = "result high";
+        resultBox.innerHTML = "🚨 High Stress: You may need professional support. Please reach out.";
+      }
+    }
+  </script>
+
+</body>
+</html>

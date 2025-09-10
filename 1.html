@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MindCare - Student Mental Health</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      color: #333;
+      min-height: 100vh;
+      background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1950&q=80') no-repeat center center fixed;
+      background-size: cover;
+      transition: background 0.5s ease;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(255, 255, 255, 0.3);
+      z-index: -1;
+    }
+
+    header {
+      background: rgba(76, 175, 147, 0.9);
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 24px;
+    }
+
+    nav {
+      position: relative;
+    }
+
+    .menu {
+      position: relative;
+      display: inline-block;
+    }
+
+    .menu-button {
+      background: none;
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .menu-content {
+      display: none;
+      position: absolute;
+      background: rgba(255, 255, 255, 0.95);
+      min-width: 260px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      border-radius: 5px;
+      z-index: 10;
+      overflow: visible;
+    }
+
+    .background-dropdown {
+      position: relative;
+    }
+
+    .background-dropdown-content {
+      display: none;
+      position: absolute;
+      background: rgba(255, 255, 255, 0.95);
+      min-width: 260px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      border-radius: 5px;
+      z-index: 10;
+      overflow: visible;
+      top: 100%; /* Show dropdown below the parent button */
+      left: 0;
+    }
+
+    .menu:hover .menu-content {
+      display: block;
+    }
+
+    .background-dropdown:hover .background-dropdown-content {
+      display: block;
+    }
+
+    .menu-content a,
+    .menu-content button,
+    .background-dropdown-content button {
+      display: block;
+      color: #333;
+      padding: 10px 15px;
+      text-decoration: none;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .menu-content a:hover,
+    .menu-content button:hover,
+    .background-dropdown-content button:hover {
+      background-color: #ddd;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 10px;
+      margin: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .hero h2 {
+      font-size: 36px;
+      margin-bottom: 15px;
+      color: #2e5c4f;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+
+    .hero button {
+      padding: 12px 20px;
+      margin: 5px;
+      background: #4CAF93;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .hero button:hover {
+      background: #3a8a70;
+    }
+
+    .cards {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 40px 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      flex: 1 1 220px;
+      max-width: 250px;
+      text-align: center;
+    }
+
+    .testimonials {
+      background: rgba(241, 249, 246, 0.85);
+      padding: 40px 20px;
+      text-align: center;
+      border-radius: 10px;
+      margin: 20px;
+    }
+
+    footer {
+      background: rgba(51, 51, 51, 0.9);
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header Menu Bar -->
+  <header>
+    <h1>MindCare</h1>
+    <nav>
+      <div class="menu">
+        <button class="menu-button">☰ Menu</button>
+        <div class="menu-content">
+          <a href="index.html">🏠 Home</a>
+          <a href="#">📚 Resources</a>
+          <a href="quiz.html">📝 Quiz</a>
+          <a href="#">💬 Chat</a>
+          <a href="#">🔐 Login</a>
+
+          <div class="background-dropdown">
+            <button class="menu-button">🌄 Background</button>
+            <div class="background-dropdown-content">
+              <button onclick="changeBackground('forest')">🌳 Forest</button>
+              <button onclick="changeBackground('sea')">🌊 Sea</button>
+              <button onclick="changeBackground('leaves')">🍃 Leaves</button>
+              <button onclick="changeBackground('mountain')">🏔️ Mountain</button>
+              <button onclick="changeBackground('sunset')">🌅 Sunset</button>
+            </div>
+          </div>
+
+          <a href="#">⚙️ Settings</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h2>Your Mental Health Matters</h2>
+    <p>A safe space for students to find help, support, and balance.</p>
+    <button>Talk to a Counselor</button>
+    <button>Explore Self-Help Tools</button>
+    <a href="quiz.html"><button>Take Stress Quiz</button></a>
+  </section>
+
+  <!-- Quick Access Cards -->
+  <section class="cards">
+    <div class="card">📖 Articles on Stress & Exams</div>
+    <div class="card">🎧 Guided Meditation Audio</div>
+    <div class="card">💬 Peer Support Chat</div>
+    <div class="card">🚨 Emergency Helpline</div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <h3>🌸 Words of Encouragement</h3>
+    <p>“It’s okay to ask for help.”</p>
+    <p>“Taking care of your mind is a strength.”</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 MindCare | About | Contact | Privacy Policy
+  </footer>
+
+  <script>
+    function changeBackground(theme) {
+      let url = '';
+      if (theme === 'forest') {
+        url = 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1950&q=80';
+      } else if (theme === 'sea') {
+        url = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1950&q=80';
+      } else if (theme === 'leaves') {
+        url = 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1950&q=80';
+      } else if (theme === 'mountain') {
+        url = 'https://images.unsplash.com/photo-1757050888249-2d32505646cd?q=80&w=366&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D';
+      } else if (theme === 'sunset') {
+        url = 'https://plus.unsplash.com/premium_photo-1666285704351-4a69efb3783e?q=80&w=464&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D';
+      }
+
+      document.body.style.background = `url('${url}') no-repeat center center fixed`;
+      document.body.style.backgroundSize = 'cover';
+    }
+  </script>
+
+</body>
+</html>
